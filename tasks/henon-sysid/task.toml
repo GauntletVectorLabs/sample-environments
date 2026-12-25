@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [{ source = "/app", destination = "app" }]
+oracle_min_reward = 0.9
+
+[task]
+name = "gauntlet-vector-labs/henon-sysid"
+version = "1.0.0"
+description = "Recover the two parameters of a chaotic map from noisy states."
+authors = [{ name = "Gauntlet Vector Labs" }]
+keywords = ["numerical-estimation"]
+
+[metadata]
+category = "numerical-estimation"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 2400.0
+network_mode = "allowlist"
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096

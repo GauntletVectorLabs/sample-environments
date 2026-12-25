@@ -1,0 +1,30 @@
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [henon-sysid, billing-ledger, coverage-bias]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: ./docker_check.sh ${{ matrix.task }}
+      - run: pip install -q harbor && harbor --version
+      - run: harbor run -p tasks/${{ matrix.task }} -a oracle -o "$RUNNER_TEMP/jobs"
+      - run: |
+          set -e
+          find "$RUNNER_TEMP/jobs" -name 'reward.*' -print -exec cat {} \;
+          python3 - <<'P'
+          import glob, os, re, sys
+          found = glob.glob(os.environ["RUNNER_TEMP"] + "/jobs/**/reward.txt", recursive=True)
+          least = float(re.search(r"^oracle_min_reward = (.*)$", open("tasks/${{ matrix.task }}/task.toml").read(), re.M)[1])
+          assert len(found) == 1 and float(open(found[0]).read()) >= least, found
+          P

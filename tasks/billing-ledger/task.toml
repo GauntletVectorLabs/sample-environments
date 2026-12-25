@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [{ source = "/app", destination = "app" }]
+oracle_min_reward = 1.0
+
+[task]
+name = "gauntlet-vector-labs/billing-ledger"
+version = "1.0.0"
+description = "Settle a billing ledger whose events arrive out of order, under a stated policy."
+authors = [{ name = "Gauntlet Vector Labs" }]
+keywords = ["software-engineering"]
+
+[metadata]
+category = "software-engineering"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 2400.0
+network_mode = "allowlist"
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [{ source = "/app", destination = "app" }]
+oracle_min_reward = 0.85
+
+[task]
+name = "gauntlet-vector-labs/coverage-bias"
+version = "1.0.0"
+description = "Estimate a mean duration from the biased sample of a profiler."
+authors = [{ name = "Gauntlet Vector Labs" }]
+keywords = ["numerical-estimation"]
+
+[metadata]
+category = "numerical-estimation"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 2400.0
+network_mode = "allowlist"
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = []
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
